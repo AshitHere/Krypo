@@ -1,4 +1,5 @@
 import express from "express";
+import fs from "fs";
 
 import "dotenv/config";
 import cookieParser from "cookie-parser";
@@ -15,6 +16,18 @@ const app = express();
 const PORT = process.env.PORT;
 
 const __dirname = path.resolve();
+console.log("NODE_ENV:", process.env.NODE_ENV);
+console.log("ROOT:", __dirname);
+
+console.log(
+  "Frontend exists (../):",
+  fs.existsSync(path.join(__dirname, "../frontend/dist/index.html"))
+);
+
+console.log(
+  "Frontend exists:",
+  fs.existsSync(path.join(__dirname, "frontend/dist/index.html"))
+);
 
 app.use(
   cors({
